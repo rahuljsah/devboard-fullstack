@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
+    } catch {}
+  </script>
+  <title>DevBoard — Sprint Kanban Tracker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>DevBoard</h1>
+      <p class="subtitle">Sprint Kanban backed by Node.js + SQLite</p>
+    </div>
+    <div class="actions">
+      <label class="visually-hidden" for="search">Search cards</label>
+      <input id="search" type="search" placeholder="Search cards… (/)">
+      <label class="visually-hidden" for="priority-filter">Filter by priority</label>
+      <select id="priority-filter">
+        <option value="">All priorities</option>
+        <option value="high">High</option>
+        <option value="medium">Medium</option>
+        <option value="low">Low</option>
+      </select>
+      <button id="theme-toggle" type="button" class="secondary" aria-label="Toggle color scheme">Theme</button>
+      <button id="new-card-btn" type="button" class="primary">+ New Card</button>
+    </div>
+  </header>
+
+  <main class="board" id="board" aria-label="Kanban board"></main>
+
+  <dialog id="card-dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">New Sprint Card</h2>
+    <form id="card-form" method="dialog">
+      <div class="form-field">
+        <label for="card-title">Title</label>
+        <input id="card-title" type="text" required autofocus placeholder="Ship API rate limiting">
+      </div>
+      <div class="form-field">
+        <label for="card-desc">Description</label>
+        <textarea id="card-desc" rows="3" placeholder="Acceptance criteria or notes"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="card-column">Column</label>
+          <select id="card-column">
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="review">Review</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="card-priority">Priority</label>
+          <select id="card-priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="card-label">Label</label>
+        <input id="card-label" type="text" value="feature" maxlength="24">
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-dialog" class="secondary">Cancel</button>
+        <button type="submit" value="save" class="primary">Create Card</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="live-status" class="visually-hidden" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

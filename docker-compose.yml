@@ -1,0 +1,9 @@
+services:
+  devboard:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - devboard_data:/data
+volumes:
+  devboard_data:

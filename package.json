@@ -1,0 +1,14 @@
+{
+  "name": "devboard-fullstack",
+  "version": "1.0.0",
+  "description": "Full-stack Kanban & sprint tracker powered by Node.js built-in HTTP and SQLite with zero external runtime dependencies.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "license": "MIT"
+}
