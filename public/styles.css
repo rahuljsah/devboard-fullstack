@@ -160,7 +160,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .prio-high { background: rgba(220, 38, 38, 0.15); color: #ef4444; }
 .prio-medium { background: rgba(217, 119, 6, 0.15); color: #f59e0b; }
 .prio-low { background: rgba(5, 150, 105, 0.15); color: #10b981; }
-.delete-btn { background: transparent; color: var(--muted); padding: 0.2rem 0.4rem; min-block-size: 28px; }
+.card-controls { display: flex; align-items: center; gap: 0.25rem; }
+.move-btn, .delete-btn { background: transparent; color: var(--muted); padding: 0.2rem 0.4rem; min-block-size: 28px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.78rem; }
+.move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
 dialog {
   width: min(92vw, 460px);

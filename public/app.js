@@ -88,6 +88,46 @@
         badge.textContent = `${card.priority} • ${card.label}`;
         tags.appendChild(badge);
 
+        const controls = document.createElement('div');
+        controls.className = 'card-controls';
+
+        const colIdx = COLUMNS.findIndex((c) => c.id === col.id);
+        const moveLeft = document.createElement('button');
+        moveLeft.type = 'button';
+        moveLeft.className = 'move-btn';
+        moveLeft.textContent = '←';
+        moveLeft.disabled = colIdx <= 0;
+        moveLeft.setAttribute('aria-label', `Move ${card.title} left`);
+        moveLeft.addEventListener('click', async () => {
+          const targetCol = COLUMNS[colIdx - 1];
+          if (!targetCol) return;
+          await fetch(`/api/cards/${card.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ column_id: targetCol.id }),
+          });
+          announce(`Moved ${card.title} to ${targetCol.title}`);
+          fetchCards();
+        });
+
+        const moveRight = document.createElement('button');
+        moveRight.type = 'button';
+        moveRight.className = 'move-btn';
+        moveRight.textContent = '→';
+        moveRight.disabled = colIdx >= COLUMNS.length - 1;
+        moveRight.setAttribute('aria-label', `Move ${card.title} right`);
+        moveRight.addEventListener('click', async () => {
+          const targetCol = COLUMNS[colIdx + 1];
+          if (!targetCol) return;
+          await fetch(`/api/cards/${card.id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ column_id: targetCol.id }),
+          });
+          announce(`Moved ${card.title} to ${targetCol.title}`);
+          fetchCards();
+        });
+
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.className = 'delete-btn';
@@ -99,7 +139,8 @@
           fetchCards();
         });
 
-        footer.append(tags, delBtn);
+        controls.append(moveLeft, moveRight, delBtn);
+        footer.append(tags, controls);
         article.append(title, desc, footer);
         section.appendChild(article);
       }
